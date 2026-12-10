@@ -99,6 +99,11 @@ blob_fixups: blob_fixups_user_type = {
         ),
     'vendor/lib64/libperfgluelayer.so': blob_fixup()
         .sig_replace('87 08 00 94', '1F 20 03 D5'),
+    'vendor/lib64/hw/libaudiocorehal.qti.so': blob_fixup()
+        .sig_replace(
+            '68 00 80 52 CF FD FF 17 68 03 80 52 CD FD FF 17',
+            '68 00 80 52 CF FD FF 17 28 00 80 52 CD FD FF 17',
+        ),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
